@@ -6,14 +6,14 @@ from validation import validate_submission
 
 def main() -> None:
     sample_submission: Dict[str, Any] = {
-        "candidate_id": "cand_123",
-        "score": 85,
+        "candidate_id": "Thiago",
+        "score": 95.5,
         "completed": True,
-        "tags": ["python", "backend"],
+        "tags": ["python", "backend", "3", "4", 5],
     }
 
-    result = validate_submission(sample_submission)
-    print(json.dumps(result, indent=2))
+    report = validate_submission(sample_submission, disabled_rules=["tags_type"])
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
